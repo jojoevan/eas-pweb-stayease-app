@@ -1,0 +1,5 @@
+# Folder upload hanya untuk gambar: jangan jalankan skrip apa pun di sini
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
