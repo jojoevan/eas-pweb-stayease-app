@@ -13,6 +13,10 @@ Final Project Pemrograman Web 2026
 
 StayEase adalah aplikasi reservasi untuk satu hotel. Tamu memesan sejumlah kamar per tipe kamar pada rentang tanggal tertentu. Admin menentukan nomor kamar saat check-in, lalu mencatat check-out. Teknologi: HTML, CSS, Bootstrap 5, JavaScript, PHP Native, MySQL (XAMPP).
 
+**Demo tampilan:** https://jojoevan.github.io/eas-pweb-stayease-app/
+
+Demo ini berupa versi statis (GitHub Pages tidak bisa menjalankan PHP dan MySQL). Halaman-halamannya dirender dari aplikasi asli dengan data contoh lewat GitHub Actions ([`.github/workflows/demo-pages.yml`](.github/workflows/demo-pages.yml)) dan dibangun ulang setiap hari. Navigasi, filter, dan login akun demo bisa dicoba, tetapi perubahan data (reservasi, check-in, tambah kamar, dan lain-lain) tidak disimpan. Untuk mencoba semua fitur, jalankan aplikasi di XAMPP.
+
 ## Fitur
 
 **Tamu**
