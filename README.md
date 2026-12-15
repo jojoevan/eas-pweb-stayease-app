@@ -1,16 +1,17 @@
 # StayEase: Aplikasi Reservasi Hotel
 
-Final Project Pemrograman Web 2026, soal no. 8 (Hotel Reservation). Repository ini berisi **aplikasi** StayEase (PHP Native + MySQL).
+Final Project Pemrograman Web 2026
 
 **Tim Radiant**
 
-| NRP | Nama | GitHub |
-|---|---|---|
-| 5025251026 | Jonathan Evan Roestamadji | [@jojoevan](https://github.com/jojoevan) |
-| 5025251034 | Ferdyan Dimas Satria | [@ferdimass](https://github.com/ferdimass) |
-| 5025251038 | Jovan Steve Antony | [@Jovanant](https://github.com/Jovanant) |
+| NRP | Nama | GitHub | Pembagian Tugas |
+|------|------|--------|----------------|
+| 5025251026 | Jonathan Evan Roestamadji | [@jojoevan](https://github.com/jojoevan) | Penyusunan konsep aplikasi (nama dan referensi), perancangan database dan struktur aplikasi, perencanaan desain (design dan layout umum), dokumentasi awal (Blogspot), dokumentasi akhir (database, arsitektur, dan integrasi). **Coding:** Database, koneksi, fungsi bantu, layout aplikasi, integrasi sistem, README, dan pengujian. |
+| 5025251034 | Ferdyan Dimas Satria | [@ferdimass](https://github.com/ferdimass) | Penyusunan konsep aplikasi (fitur dan pengguna), perancangan alur halaman user, perencanaan desain halaman user, dokumentasi awal (fitur dan alur user), dokumentasi akhir (seluruh fitur user). **Coding:** Autentikasi (login, daftar, logout), beranda, pencarian dan ketersediaan kamar, formulir reservasi, riwayat reservasi, dan pembatalan reservasi. |
+| 5025251038 | Jovan Steve Antony | [@Jovanant](https://github.com/Jovanant) | Penyusunan konsep aplikasi (fitur admin aplikasi), perancangan struktur halaman admin, perencanaan desain halaman admin, dokumentasi awal (struktur dan desain admin), dokumentasi akhir (seluruh fitur admin). **Coding:** Dashboard admin, daftar reservasi, check-in, check-out, CRUD tipe kamar, CRUD kamar, dan pengelolaan data tamu. |
+| - | AI Agent | - | Membantu penyusunan database, integrasi Front-end dan Back-end, implementasi desain ke CSS, formatter dan merapikan struktur kode, serta debugging aplikasi. |
 
-StayEase adalah aplikasi reservasi untuk satu hotel fiktif (StayEase Hotel, Sidoarjo). Tamu memesan sejumlah kamar per tipe kamar pada rentang tanggal tertentu. Admin menentukan nomor kamar saat check-in, lalu mencatat check-out. Teknologi: HTML, CSS, Bootstrap 5, JavaScript, PHP Native, MySQL (XAMPP).
+StayEase adalah aplikasi reservasi untuk satu hotel. Tamu memesan sejumlah kamar per tipe kamar pada rentang tanggal tertentu. Admin menentukan nomor kamar saat check-in, lalu mencatat check-out. Teknologi: HTML, CSS, Bootstrap 5, JavaScript, PHP Native, MySQL (XAMPP).
 
 ## Fitur
 
@@ -93,14 +94,3 @@ screenshots/app/         screenshot aplikasi (desktop dan HP)
 | ![Daftar reservasi](screenshots/app/app-09-admin-reservasi.png) Daftar reservasi | ![Tipe kamar](screenshots/app/app-10-admin-tipe-kamar.png) Tipe kamar |
 | ![Form tipe kamar](screenshots/app/app-11-admin-tipe-modal.png) Form tipe kamar | ![Validasi form kamar](screenshots/app/app-12-admin-kamar-validasi.png) Validasi form kamar |
 | ![Kamar](screenshots/app/app-13-admin-kamar.png) Kamar | ![Data tamu](screenshots/app/app-14-admin-tamu.png) Data tamu |
-
-### Tampilan HP
-
-| | |
-|---|---|
-| ![Beranda di HP](screenshots/app/app-15-beranda-mobile.png) Beranda | ![Dashboard di HP](screenshots/app/app-16-dashboard-mobile.png) Dashboard admin |
-
-## Sumber
-
-- Soal: https://fajarbaskoro.blogspot.com/2026/12/final-project-pemrograman-web-2026.html
-- Foto kamar dan hotel: [Unsplash](https://unsplash.com) (Unsplash License)
