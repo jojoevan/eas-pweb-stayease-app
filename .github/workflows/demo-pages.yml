@@ -1,0 +1,80 @@
+# Demo statis StayEase di GitHub Pages.
+# Aplikasi PHP + database contoh dijalankan di runner, setiap halaman dirender
+# menjadi HTML (lihat .github/demo/buat_demo.py), lalu diterbitkan ke Pages.
+# Dibangun ulang setiap hari agar tanggal data contoh (relatif CURDATE) tetap terkini.
+name: Demo statis (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 17 * * *' # 00.30 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          TZ: Asia/Jakarta
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      TZ: Asia/Jakarta
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASS: root
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          coverage: none
+
+      - name: Impor database contoh
+        run: mysql -h 127.0.0.1 -uroot -proot < app/db_stayease.sql
+
+      - name: Jalankan aplikasi
+        run: |
+          (cd app && php -S 127.0.0.1:8080 > /tmp/php.log 2>&1 &)
+          for i in $(seq 20); do curl -sf -o /dev/null http://127.0.0.1:8080/index.php && exit 0; sleep 0.5; done
+          cat /tmp/php.log; exit 1
+
+      - name: Render halaman menjadi HTML statis
+        run: python3 -I .github/demo/buat_demo.py http://127.0.0.1:8080/ app _site
+
+      - name: Pastikan tidak ada error PHP
+        run: |
+          if grep -rliE '(Fatal error|Warning|Notice|Deprecated)</b>:' _site; then exit 1; fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
